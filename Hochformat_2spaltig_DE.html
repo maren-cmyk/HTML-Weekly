@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta orientation="Portrait" />
+    <meta charset="UTF-8" />
+    <title>Belchenhotel</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html {
+        font-family: "Open Sans";
+        -ms-text-size-adjust: 100%;
+        -webkit-text-size-adjust: 100%;
+        -webkit-print-color-adjust: exact;
+      }
+
+      body {
+        margin: 0px;
+        padding: 0px;
+        outline: none;
+        background-color: #ffffff;
+      }
+
+      .page-portrait {
+        width: 1050px;
+        height: 1455px;
+        box-sizing: border-box;
+        padding: 0;
+        position: relative;
+        background-color: #ffffff;
+      }
+
+      .page-landscape {
+        height: 1050px;
+        width: 1530px;
+      }
+
+      /* ===== HERO IMAGE BANNER ===== */
+      .page-hero {
+        width: 100%;
+        height: 260px;
+        background-color: #c8b99a;
+        background-image: url("https://giggle-pdf-exports.s3.eu-central-1.amazonaws.com/template-images/Entners-Logo-Hintergrund-Ente.png");
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .page-hero__badge {
+        position: absolute;
+        left: 40px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        border: 3px solid #ffffff;
+        background-color: rgba(255,255,255,0.85);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .page-hero__badge-text {
+        font-size: 20px;
+        font-weight: 700;
+        color: #4e4e4e;
+        letter-spacing: 2px;
+        line-height: 1.2;
+      }
+
+      .page-hero__badge-dots {
+        font-size: 12px;
+        color: #9b7bb5;
+        margin-top: 4px;
+        letter-spacing: 3px;
+      }
+
+      .page-hero__qr {
+        position: absolute;
+        right: 40px;
+        top: 20px;
+        width: 160px;
+        text-align: center;
+      }
+
+      .page-hero__qr-placeholder {
+        width: 140px;
+        height: 140px;
+        background-color: #e0e0e0;
+        border: 2px solid #ccc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        color: #888;
+      }
+
+      .page-hero__qr-text {
+        font-size: 11px;
+        color: #ffffff;
+        margin-top: 6px;
+        font-style: italic;
+        line-height: 1.3;
+      }
+
+      /* ===== HEADER TITLE AREA ===== */
+      .page-header {
+        padding: 20px 50px 0 50px;
+      }
+
+      .page-header__subtitle {
+        font-size: 18px;
+        color: #9b7bb5;
+        font-weight: 400;
+        margin-bottom: 2px;
+      }
+
+      .page-header__title {
+        font-size: 36px;
+        font-weight: 800;
+        color: #4e4e4e;
+        margin: 0;
+        line-height: 1.15;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .page-header__title span {
+        color: #9b7bb5;
+      }
+
+      .page-header__date-range {
+        font-size: 18px;
+        color: #4e4e4e;
+        margin-top: 4px;
+        margin-bottom: 10px;
+      }
+
+      .page-header__logo {
+        display: none;
+      }
+
+      .page-header__h2 {
+        display: none;
+      }
+
+      /* ===== MAIN CONTENT: 2-COLUMN LAYOUT ===== */
+      .page-content {
+        display: flex;
+        padding: 10px 50px 0 50px;
+        flex: 1;
+      }
+
+      .page-content__left {
+        flex: 1;
+        padding-right: 30px;
+        min-width: 0;
+      }
+
+      .page-content__right {
+        width: 270px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+      }
+
+      /* ===== RIGHT SIDEBAR INFO BOX ===== */
+      .info-box {
+        background-color: #f0eded;
+        padding: 20px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #4e4e4e;
+        border-radius: 2px;
+      }
+
+      /* ===== REGISTRATION BADGE (round button) ===== */
+      .registration-badge {
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        background-color: #5a5a5a;
+        color: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        margin-top: 20px;
+        align-self: flex-end;
+        padding: 15px;
+        box-sizing: border-box;
+      }
+
+      .registration-badge__title {
+        font-size: 18px;
+        font-weight: 800;
+        text-transform: uppercase;
+        line-height: 1.2;
+        letter-spacing: 1px;
+      }
+
+      .registration-badge__sub {
+        font-size: 12px;
+        font-style: italic;
+        margin-top: 8px;
+        line-height: 1.3;
+        color: #d4c4e0;
+      }
+
+      /* ===== SECTIONS (DAYS) ===== */
+      .section {
+        width: 100%;
+        display: block;
+        position: relative;
+        box-sizing: border-box;
+        margin-top: 0;
+        padding-bottom: 8px;
+        margin-bottom: 8px;
+      }
+
+      .section__title {
+        font-size: 15px;
+        font-weight: 800;
+        color: #4e4e4e;
+        text-transform: uppercase;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        margin-bottom: 6px;
+        background-color: transparent !important;
+        writing-mode: horizontal-tb;
+        transform: none;
+        padding: 0;
+      }
+
+      .section__items {
+        display: block;
+        margin-left: 0;
+      }
+
+      /* ===== EXPERIENCE ITEMS ===== */
+      .experience-item {
+        display: flex;
+        align-items: flex-start;
+        min-width: unset;
+        max-width: unset;
+        width: 100%;
+        margin-right: 0;
+        color: #4e4e4e;
+        font-size: 13px;
+        box-sizing: border-box;
+        padding-top: 3px;
+        padding-bottom: 3px;
+        gap: 12px;
+      }
+
+      .experience-item__time {
+        color: #4e4e4e !important;
+        font-weight: 600;
+        margin-top: 0;
+        white-space: nowrap;
+        min-width: 90px;
+        font-size: 13px;
+        flex-shrink: 0;
+      }
+
+      .experience-item__title {
+        font-weight: 700;
+        font-size: 13px;
+        line-height: 1.3;
+        padding-bottom: 0;
+        text-transform: uppercase;
+        display: inline;
+      }
+
+      .experience-item__description {
+        font-size: 12px;
+        line-height: 1.4;
+        color: #9b7bb5;
+        display: block;
+        margin-top: 1px;
+      }
+
+      .experience-item__text-wrap {
+        flex: 1;
+        min-width: 0;
+      }
+
+      /* ===== DIVIDER ===== */
+      .page__divider {
+        width: 100%;
+        border-top: none;
+        cursor: pointer;
+        min-height: 2px;
+      }
+
+      .page__divider:hover {
+        min-height: 20px;
+      }
+
+      .divider__space {
+        min-height: 20px;
+        min-width: 20px;
+      }
+
+      /* ===== FOOTER ===== */
+      .page-footer {
+        position: absolute;
+        bottom: 30px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 14px;
+      }
+
+      .page-footer__image {
+        width: 200px;
+        max-height: 80px;
+        margin: 0 auto;
+        display: block;
+      }
+
+      .page-footer__text {
+        font-size: 15px;
+        text-align: center !important;
+        display: none;
+      }
+
+      .page-footer__giggle-txt {
+        font-size: 15px;
+        color: #585858;
+        text-align: center !important;
+        display: none;
+      }
+
+      .page-footer__logo {
+        width: 0px;
+        height: 0px;
+        margin-bottom: -3px;
+      }
+    </style>
+  </head>
+
+  <body contenteditable="true">
+    <script>
+      //change this depending of needs of template
+      var flexibileParams = {
+        sectionTitleBackgroundColor: "#9b7bb5",
+        sectionTitleTextColor: "#ffffff",
+        logoUrl:
+          "https://giggle-pdf-exports.s3.eu-central-1.amazonaws.com/template-images/Logo%2BEntners+1.jpg",
+        bottomImageUrl:
+          "https://giggle-pdf-exports.s3.eu-central-1.amazonaws.com/template-images/Logo%2BEntners+1.jpg",
+        maxItemsPerSection: 15,
+        topParagraph: "Bitte melden Sie sich bis 18 Uhr am Vorabend an!",
+        footerText1: "",
+        pwbyGiggle: "",
+        heroImageUrl:
+          "https://giggle-pdf-exports.s3.eu-central-1.amazonaws.com/template-images/Entners-Logo-Hintergrund-Ente.png",
+        allowedCategories: [
+          "77dc6138-a1b7-11e9-a496-239a9d4685c9", //'Baby'
+          "77dc8866-a1b7-11e9-a496-239a9d4685c9", //'Toddlers'
+          "77dc8992-a1b7-11e9-a496-239a9d4685c9", //'Kids'
+          "77dc8a0a-a1b7-11e9-a496-239a9d4685c9", //'Teens'
+          "77dc8a64-a1b7-11e9-a496-239a9d4685c9", //'Family'
+          "77dc8b40-a1b7-11e9-a496-239a9d4685c9", //'Romantic'
+          "77dc8bc2-a1b7-11e9-a496-239a9d4685c9", //'Culture & tradition'
+          "77dc8c26-a1b7-11e9-a496-239a9d4685c9", //'Sightseeing '
+          "77dc8c80-a1b7-11e9-a496-239a9d4685c9", //'Art & music '
+          "77dc8cda-a1b7-11e9-a496-239a9d4685c9", //'Shopping'
+          "77dc8d3e-a1b7-11e9-a496-239a9d4685c9", //'Market'
+          "77dc8d8e-a1b7-11e9-a496-239a9d4685c9", //'Active'
+          "77dc8de8-a1b7-11e9-a496-239a9d4685c9", //'Sport'
+          "77dc8e56-a1b7-11e9-a496-239a9d4685c9", //'Climbing'
+          "77dc8ec4-a1b7-11e9-a496-239a9d4685c9", //'(E)-Bike'
+          "77dc8f28-a1b7-11e9-a496-239a9d4685c9", //'Hiking'
+          "77dc8f8c-a1b7-11e9-a496-239a9d4685c9", //'Golf'
+          "77dc8ff0-a1b7-11e9-a496-239a9d4685c9", //'Health'
+          "77dc9054-a1b7-11e9-a496-239a9d4685c9", //'Wellness & spa'
+          "77dc90b8-a1b7-11e9-a496-239a9d4685c9", //'Sauna'
+          "77dc911c-a1b7-11e9-a496-239a9d4685c9", //'Relax'
+          "77dc9180-a1b7-11e9-a496-239a9d4685c9", //'Beauty'
+          "77dc92b6-a1b7-11e9-a496-239a9d4685c9", //'Culinary arts'
+          "77dc932e-a1b7-11e9-a496-239a9d4685c9", //'Indulgence'
+          "77dc9392-a1b7-11e9-a496-239a9d4685c9", //'Event hotel'
+          "77dc9400-a1b7-11e9-a496-239a9d4685c9", //'Event region'
+          "77dc946e-a1b7-11e9-a496-239a9d4685c9", //'Action'
+          "77dc94d2-a1b7-11e9-a496-239a9d4685c9", //'Car & Motorcycle'
+          '77dc9536-a1b7-11e9-a496-239a9d4685c9', //'Information '
+          "77dc95a4-a1b7-11e9-a496-239a9d4685c9", //'Experience'
+          "77dc9608-a1b7-11e9-a496-239a9d4685c9", //'Summer'
+          "77dc96d0-a1b7-11e9-a496-239a9d4685c9", //'Highlight'
+          "77dc966c-a1b7-11e9-a496-239a9d4685c9", //'Winter'
+        ],
+      };
+
+      //do not touch anything below
+      var _params = {};
+      var clearBody = () => {
+        var i = document.body.childElementCount;
+
+        while (i--) {
+          var node = document.body.children[i];
+          if (node.nodeName && node.nodeName === "SCRIPT") {
+            continue;
+          }
+          document.body.removeChild(node);
+        }
+      };
+
+      var getDaysArray = function (start, end, skipDays) {
+        if (skipDays == null) {
+          skipDays = [];
+        }
+        var skipDaysInts = [];
+        for (var i = 0; i < skipDays.length; i++) {
+          skipDaysInts.push(skipDays[i].getTime());
+        }
+        start.setHours(0, 0, 0, 0);
+        end.setHours(0, 0, 0, 0);
+        for (
+          var arr = [], dt = new Date(start.getTime());
+          dt <= end;
+          dt.setDate(dt.getDate() + 1)
+        ) {
+          var date = new Date(dt);
+          if (!skipDaysInts.includes(date.getTime()))
+            arr.push(
+              date.getFullYear() +
+                ("0" + (date.getMonth() + 1)).slice(-2) +
+                ("0" + date.getDate()).slice(-2)
+            );
+        }
+        return arr;
+      };
+
+      //methods to build template
+      var buildHtmlTemplate = (params, experiences, categories) => {
+        flexibileParams.allowedCategories = Boolean(params.categories.length)
+          ? params.categories
+          : flexibileParams.allowedCategories;
+        _params = params;
+
+        var templateParams = {
+          dates: {},
+        };
+
+        getDaysArray(params.startDate, params.endDate, []).forEach((date) => {
+          templateParams.dates[date] = { date, activities: [] };
+        });
+
+        var datesKeys = Object.keys(templateParams.dates);
+        var startDate = parseInt(datesKeys[0]);
+        var endDate = parseInt(datesKeys[datesKeys.length - 1]);
+
+        for (var experienceI in experiences) {
+          var experience = experiences[experienceI];
+
+          if (
+            flexibileParams.allowedCategories.indexOf(experience.categoryId) ===
+            -1
+          ) {
+            continue;
+          }
+
+          for (
+            let index = 0;
+            index < experience.activityEvents.length;
+            index++
+          ) {
+            var activityEvent = experience.activityEvents[index];
+            var experienceByEvent = {
+              startDate: activityEvent.startDate,
+              endDate: activityEvent.endDate,
+              startTime: activityEvent.startTime,
+              endTime: activityEvent.endTime,
+              translations: experience.translations,
+              openEnd: activityEvent.openEnd,
+              categoryId: experience.categoryId,
+              id: experience.id,
+            };
+
+            var activityStartDate = parseInt(activityEvent.startDate);
+            var activityEndDate = parseInt(activityEvent.endDate);
+
+            var finalStartDate =
+              activityStartDate < startDate ? startDate : activityStartDate;
+            var finalEndDate =
+              activityEndDate > endDate ? endDate : activityEndDate;
+
+            getDaysArray(
+              _params.moment(finalStartDate.toString()).toDate(),
+              _params.moment(finalEndDate.toString()).toDate(),
+              activityEvent.skipDays
+            ).forEach((date) => {
+              var date_ = templateParams.dates[date];
+              if (
+                date_ &&
+                date_.activities.length < flexibileParams.maxItemsPerSection
+              ) {
+                date_.activities.push(experienceByEvent);
+              }
+            });
+          }
+        }
+
+        for (var dateO in templateParams.dates) {
+          var dateObj = templateParams.dates[dateO];
+          if (dateObj.activities) {
+            dateObj.activities.sort((a, b) =>
+              a.startTime < b.startTime ? -1 : a.startTime > b.startTime ? 1 : 0
+            );
+          }
+        }
+
+        var page = buildPage(templateParams);
+
+        clearBody();
+
+        document.body.appendChild(page);
+      };
+
+      var buildPage = (templateParams) => {
+        var page = document.createElement("div");
+        page.className = "page-portrait";
+
+        // ===== HERO BANNER =====
+        var hero = document.createElement("div");
+        hero.className = "page-hero";
+        if (flexibileParams.heroImageUrl) {
+          hero.style.backgroundImage = "url('" + flexibileParams.heroImageUrl + "')";
+        }
+
+        // Badge "AKTIV ERHOLEN"
+        var badge = document.createElement("div");
+        badge.className = "page-hero__badge";
+        var badgeText = document.createElement("div");
+        badgeText.className = "page-hero__badge-text";
+        badgeText.innerHTML = "AKTIV<br>ERHOLEN";
+        var badgeDots = document.createElement("div");
+        badgeDots.className = "page-hero__badge-dots";
+        badgeDots.innerText = "****";
+        badge.appendChild(badgeText);
+        badge.appendChild(badgeDots);
+        hero.appendChild(badge);
+
+        // QR Code placeholder (top right)
+        var qrWrap = document.createElement("div");
+        qrWrap.className = "page-hero__qr";
+        var qrPlaceholder = document.createElement("div");
+        qrPlaceholder.className = "page-hero__qr-placeholder";
+        qrPlaceholder.innerText = "QR Code";
+        var qrText = document.createElement("div");
+        qrText.className = "page-hero__qr-text";
+        qrText.innerText = "QR Code abscannen und direkt Wunscherlebnisse und Kurse buchen!";
+        qrWrap.appendChild(qrPlaceholder);
+        qrWrap.appendChild(qrText);
+        hero.appendChild(qrWrap);
+
+        page.appendChild(hero);
+
+        // ===== HEADER TITLE =====
+        var pageHeader = document.createElement("div");
+        pageHeader.className = "page-header";
+
+        var hotelLogo = document.createElement("img");
+        hotelLogo.className = "page-header__logo";
+        hotelLogo.src = flexibileParams.logoUrl;
+
+        var headerSubtitle = document.createElement("div");
+        headerSubtitle.className = "page-header__subtitle";
+        headerSubtitle.innerText = "Kommen Sie im BELCHENHOTEL in Bewegung!";
+
+        var headerTitle = document.createElement("div");
+        headerTitle.className = "page-header__title";
+        headerTitle.innerHTML = "AKTIV ERHOLEN <span>WOCHENPROGRAMM</span>";
+
+        var headerDateRange = document.createElement("div");
+        headerDateRange.className = "page-header__date-range";
+        headerDateRange.innerText =
+          "vom " +
+          _params.moment(_params.startDate).format("DD.") +
+          "-" +
+          _params.moment(_params.endDate).format("DD.MM.YYYY");
+
+        var h2Item = document.createElement("div");
+        h2Item.className = "page-header__h2";
+        h2Item.innerText = flexibileParams.topParagraph;
+
+        var headerTitleWrapper = document.createElement("div");
+        headerTitleWrapper.className = "page-header__title-wr";
+
+        headerTitleWrapper.appendChild(headerTitle);
+        headerTitleWrapper.appendChild(headerDateRange);
+        pageHeader.appendChild(hotelLogo);
+        pageHeader.appendChild(headerSubtitle);
+        pageHeader.appendChild(headerTitleWrapper);
+
+        page.appendChild(pageHeader);
+        page.appendChild(h2Item);
+
+        // ===== 2-COLUMN CONTENT AREA =====
+        var contentArea = document.createElement("div");
+        contentArea.className = "page-content";
+
+        var leftColumn = document.createElement("div");
+        leftColumn.className = "page-content__left";
+
+        var rightColumn = document.createElement("div");
+        rightColumn.className = "page-content__right";
+
+        // Build sections into left column
+        for (var date in templateParams.dates) {
+          if (templateParams.dates[date].activities.length) {
+            buildSection(leftColumn, templateParams.dates[date]);
+          }
+        }
+
+        // Static info box in right column
+        var infoBox = document.createElement("div");
+        infoBox.className = "info-box";
+        infoBox.innerHTML =
+          "Genie\u00dfen Sie w\u00e4hrend den Angeboten professionelle Betreuung durch unsere Sportwissenschaftlerin Annalena (B.Sc.). " +
+          "Sehr gerne unterst\u00fctzt sie Sie bei der Planung Ihrer Wanderrouten, bei Fragen bez\u00fcglich der Trainingsger\u00e4te im Fitnessraum, oder erm\u00f6glicht Ihnen ein Personal Training. " +
+          "Sprechen Sie einfach unser Team an der Rezeption an. Sofern nicht anders ausgezeichnet sind all unsere AktivErholen und BelchenErleben Angebote f\u00fcr Sie als Hotelgast im Zimmerpreis inklusive. " +
+          "DaySpa- G\u00e4ste k\u00f6nnen gegen einen kleinen Aufpreis pro Kurs teilnehmen.<br><br>" +
+          "Wir w\u00fcnschen viel Vergn\u00fcgen und eine erholsame #rauszeit im BELCHENHOTEL!";
+        rightColumn.appendChild(infoBox);
+
+        // Registration badge
+        var regBadge = document.createElement("div");
+        regBadge.className = "registration-badge";
+        var regTitle = document.createElement("div");
+        regTitle.className = "registration-badge__title";
+        regTitle.innerHTML = "ANMELDUNG<br>ERFORDERLICH!";
+        var regSub = document.createElement("div");
+        regSub.className = "registration-badge__sub";
+        regSub.innerHTML = "Anmeldeschluss<br>Vortag 20 Uhr.";
+        regBadge.appendChild(regTitle);
+        regBadge.appendChild(regSub);
+        rightColumn.appendChild(regBadge);
+
+        contentArea.appendChild(leftColumn);
+        contentArea.appendChild(rightColumn);
+        page.appendChild(contentArea);
+
+        buildPageFooter(page);
+
+        return page;
+      };
+
+      var buildSection = (page, date) => {
+        var section = document.createElement("div");
+        section.className = "section";
+
+        var momentDate = _params.moment(date.date.toString());
+
+        var sectionTitle = document.createElement("div");
+        sectionTitle.className = "section__title";
+        sectionTitle.innerHTML =
+          "<b>" +
+          momentDate
+            .toDate()
+            .toLocaleString(_params.language, { weekday: "long" })
+            .toUpperCase() +
+          "</b>";
+        sectionTitle.style =
+          "background-color:transparent;color:#4e4e4e;";
+
+        var sectionItems = document.createElement("div");
+        sectionItems.className = "section__items";
+
+        section.appendChild(sectionTitle);
+        section.appendChild(sectionItems);
+
+        for (var activity in date.activities) {
+          buildExperienceItem(sectionItems, date.activities[activity]);
+        }
+
+        var divider = document.createElement("div");
+        divider.className = "page__divider";
+
+        divider.onclick = (e) => {
+          if (e.target && e.target.appendChild) {
+            var dividerSpace = document.createElement("div");
+            dividerSpace.className = "divider__space";
+
+            var parentEl = findAncestor(e.target, "page__divider");
+            if (parentEl) {
+              parentEl.appendChild(dividerSpace);
+            }
+          }
+        };
+
+        page.appendChild(section);
+        page.appendChild(divider);
+      };
+
+      var findAncestor = (el, cls) => {
+        if (el.classList.contains(cls)) {
+          return el;
+        }
+
+        while ((el = el.parentElement) && !el.classList.contains(cls));
+        return el;
+      };
+
+      var buildExperienceItem = (section, experience) => {
+        var experienceItem = document.createElement("div");
+        experienceItem.className = "experience-item";
+
+        //time
+        var experienceItemTime = document.createElement("div");
+        experienceItemTime.className = "experience-item__time";
+        experienceItemTime.innerText = formatTime(
+          2,
+          ":",
+          experience.startTime.toString()
+        );
+        experienceItemTime.innerText += experience.openEnd
+          ? ""
+          : " - " + formatTime(2, ":", experience.endTime.toString());
+
+        // text wrapper for title + description
+        var textWrap = document.createElement("div");
+        textWrap.className = "experience-item__text-wrap";
+
+        //title
+        var experienceItemTitle = document.createElement("div");
+        experienceItemTitle.className = "experience-item__title";
+
+        //description
+        var experienceItemDescription = document.createElement("span");
+        experienceItemDescription.className = "experience-item__description";
+
+        for (var expTranslation in experience.translations) {
+          if (
+            experience.translations[
+              expTranslation
+            ].languageCode.toLowerCase() === _params.language.toLowerCase()
+          ) {
+            experienceItemTitle.innerText =
+              experience.translations[expTranslation].title;
+            experienceItemDescription.innerText =
+              experience.translations[expTranslation].pdfShortDesc;
+            break;
+          }
+        }
+
+        textWrap.appendChild(experienceItemTitle);
+        textWrap.appendChild(experienceItemDescription);
+
+        experienceItem.appendChild(experienceItemTime);
+        experienceItem.appendChild(textWrap);
+
+        section.appendChild(experienceItem);
+      };
+
+       var buildPageFooter = (page) => {
+        var footer = document.createElement("div");
+        footer.className = "page-footer";
+
+        var footerImage = document.createElement("img");
+        footerImage.className = "page-footer__image";
+        footerImage.src = flexibileParams.bottomImageUrl;
+
+        var footerText = document.createElement("div");
+        footerText.className = "page-footer__text ";
+        footerText.innerHTML = flexibileParams.footerText1;
+
+        var poweredByGiggle = document.createElement("div");
+        //poweredByGiggle.innerHTML =
+          //"<div class='page-footer__giggle-txt'><b>Anmeldung und weitere Informationen&nbsp</b>gerne an der Rezeption oder einfach den QR-Code scannen und direkt anmelden</div>";
+
+        footer.appendChild(footerText);
+        footer.appendChild(poweredByGiggle);
+        footer.appendChild(footerImage);
+
+        page.appendChild(footer);
+      };
+
+      var formatTime = (index, string, source) => {
+        var final = source;
+        if (index > 0)
+          final =
+            source.substring(0, index) +
+            string +
+            source.substring(index, source.length);
+
+        final = final.substring(0, final.length - 2);
+
+        return final;
+      };
+    </script>
+  </body>
+</html>
